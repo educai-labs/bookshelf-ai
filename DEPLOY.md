@@ -55,6 +55,23 @@ al cliente. **No existe `NEXT_PUBLIC_API_URL`.**
 > (PR → preview; merge a `main` → producción). **No se usa `VERCEL_TOKEN`** ni
 > un pipeline de Vercel en GitHub Actions.
 
+### Verificación en Google Search Console (aviso de sitio peligroso)
+
+Si Chrome muestra un aviso de Safe Browsing (p. ej. falso positivo de phishing),
+se puede solicitar revisión a Google:
+
+1. En **Google Search Console** → **Añadir propiedad** → **Prefijo de URL** →
+   `https://<proyecto>.vercel.app/` → método **Etiqueta HTML** → copiar el token.
+2. En Vercel → Settings → Environment Variables → añadir
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<token>` en Production → **Redeploy**.
+   El layout raíz renderiza `<meta name="google-site-verification">` con ese valor
+   (si la variable está vacía, la etiqueta no se renderiza).
+3. En Search Console → **Verificar**.
+4. En Search Console → **Seguridad** → **Problemas de seguridad** →
+   **Solicitar revisión**.
+5. Comprobar el estado en el Transparency Report de Safe Browsing; el cambio de
+   estado puede tardar días.
+
 ---
 
 ## 3. Backend — Google Cloud Run (región europea)
