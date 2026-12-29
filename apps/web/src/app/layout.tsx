@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: "Bookshelf",
   description:
     "Bookshelf — gestor personal de biblioteca con búsqueda semántica",
+  verification: {
+    // Token de Google Search Console (etiqueta HTML). Si la variable no está
+    // definida, Next.js omite la etiqueta `<meta name="google-site-verification">`.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 export default function RootLayout({
